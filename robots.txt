@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /connexion/
+Disallow: /suppression-compte/
+
+Sitemap: https://carbuplus.fr/sitemap.xml
