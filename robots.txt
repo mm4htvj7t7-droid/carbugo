@@ -1,6 +1,36 @@
+# robots.txt de https://carbuplus.fr
+# Tout le site est ouvert aux robots. La page /connexion/ porte une balise noindex :
+# elle reste explorable pour que les moteurs lisent cette balise.
+
+# Moteurs de recherche
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Recherche dans ChatGPT (OpenAI) et Perplexity
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Gemini (Google) : réponses ancrées sur le web
+User-agent: Google-Extended
+Allow: /
+
+# Tous les autres robots
 User-agent: *
 Allow: /
-Disallow: /connexion/
-Disallow: /suppression-compte/
 
 Sitemap: https://carbuplus.fr/sitemap.xml
