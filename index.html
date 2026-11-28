@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Carbu Plus : prix des carburants et bornes, appli gratuite</title>
-  <meta name="description" content="Carbu Plus, appli gratuite et sans publicité pour iPhone, CarPlay et Android : prix officiels des carburants, stations les moins chères autour de vous et bornes de recharge.">
+  <title>Carbu Plus : prix des carburants et bornes, appli gratuite</title>
+  <meta name="description" content="Carbu Plus, appli gratuite et sans publicité pour iPhone, CarPlay et Android : prix officiels des carburants, stations les moins chères autour de vous et bornes de recharge.">
   <link rel="canonical" href="https://carbuplus.fr/">
   <link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
-<link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/style.css?v=2">
+  <link rel="stylesheet" href="assets/accueil.css?v=1">
+  <meta name="theme-color" content="#FFFFFF">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Carbu Plus">
   <meta property="og:url" content="https://carbuplus.fr/">
-  <meta property="og:title" content="Carbu Plus : prix des carburants et bornes de recharge">
-  <meta property="og:description" content="Appli gratuite et sans publicité pour iPhone, CarPlay et Android : prix officiels des carburants et bornes de recharge.">
+  <meta property="og:title" content="Carbu Plus : prix des carburants et bornes de recharge">
+  <meta property="og:description" content="Appli gratuite et sans publicité pour iPhone, CarPlay et Android : prix officiels des carburants et bornes de recharge.">
   <meta property="og:image" content="https://carbuplus.fr/assets/carbuplus-256.png">
   <meta name="apple-itunes-app" content="app-id=6815960297">
   <script type="application/ld+json">
@@ -29,7 +30,12 @@
         "name": "Carbu Plus",
         "url": "https://carbuplus.fr/",
         "logo": "https://carbuplus.fr/assets/carbuplus-256.png",
-        "email": "discount421@outlook.fr",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "url": "https://carbuplus.fr/assistance/",
+          "availableLanguage": "fr"
+        },
         "sameAs": [
           "https://apps.apple.com/fr/app/id6815960297",
           "https://play.google.com/store/apps/details?id=fr.carbuplus.app"
@@ -50,6 +56,12 @@
         "description": "Prix officiels des carburants, stations les moins chères autour de vous et bornes de recharge. Gratuite, sans publicité, sans compte obligatoire.",
         "url": "https://carbuplus.fr/",
         "image": "https://carbuplus.fr/assets/carbuplus-256.png",
+        "screenshot": [
+          "https://carbuplus.fr/assets/captures/carte.webp",
+          "https://carbuplus.fr/assets/captures/fiche-station.webp",
+          "https://carbuplus.fr/assets/captures/alertes.webp",
+          "https://carbuplus.fr/assets/captures/bornes.webp"
+        ],
         "operatingSystem": "iOS, Android",
         "applicationCategory": "TravelApplication",
         "inLanguage": "fr",
@@ -63,45 +75,349 @@
           "priceCurrency": "EUR"
         },
         "publisher": { "@id": "https://carbuplus.fr/#organisation" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://carbuplus.fr/#faq",
+        "inLanguage": "fr-FR",
+        "isPartOf": { "@id": "https://carbuplus.fr/#site" },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Carbu Plus est-elle vraiment gratuite ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Oui. L’appli est gratuite et sans publicité, et aucun compte n’est nécessaire pour l’utiliser." }
+          },
+          {
+            "@type": "Question",
+            "name": "D’où viennent les prix des carburants ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Carbu Plus affiche les prix officiels des carburants. En France, ils proviennent du flux officiel prix-carburants.gouv.fr. L’âge de chaque prix est indiqué, pour savoir s’il est récent." }
+          },
+          {
+            "@type": "Question",
+            "name": "Dans quels pays fonctionne Carbu Plus ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Les prix des carburants couvrent la France, l’Espagne, l’Italie, le Portugal, l’Allemagne et la Slovénie sur iPhone, et la France, l’Espagne, l’Italie et la Slovénie sur Android. Les bornes de recharge couvrent 9 pays : France, Espagne, Slovénie, Allemagne, Pays-Bas, Belgique, Luxembourg, Finlande et Grèce." }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment fonctionne le tri « Meilleur choix » ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Il tient compte du prix, de la distance et du détour pour vous montrer la station qui vous fait vraiment économiser. Vous pouvez aussi trier par « Moins cher » ou par « Plus proche »." }
+          },
+          {
+            "@type": "Question",
+            "name": "L’appli indique-t-elle le prix des bornes de recharge ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Non. Carbu Plus vous montre où se trouvent les bornes de recharge dans 9 pays, mais n’affiche ni leur prix ni leur disponibilité." }
+          }
+        ]
       }
     ]
   }
   </script>
 </head>
 <body>
-  <main>
-    <header class="hero">
-      <img src="assets/carbuplus-256.png" alt="Logo Carbu Plus" width="104" height="104">
-      <p class="name">Carbu Plus</p>
-    </header>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
-    <h1>Trouvez le carburant au meilleur prix autour de vous</h1>
-    <p class="lead">Carbu Plus vous aide à comparer les prix des carburants, trouver les stations autour de vous et choisir la station la plus adaptée à votre trajet.</p>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="marque" href="./" aria-label="Carbu Plus, accueil">
+        <img src="assets/carbuplus-256.png" alt="" width="36" height="36">
+        <span>Carbu Plus</span>
+      </a>
+      <a class="bouton" href="#telecharger">Télécharger</a>
+    </div>
+  </header>
 
-    <section class="card" id="telecharger" aria-labelledby="telecharger-titre">
-      <p class="eyebrow">Application gratuite</p>
-      <h2 id="telecharger-titre">Télécharger Carbu Plus</h2>
-      <p>Gratuite et sans publicité. Aucun compte n’est nécessaire pour consulter les prix, les favoris et les alertes. Disponible sur iPhone (avec CarPlay) et sur Android.</p>
-      <p><a class="button" href="https://apps.apple.com/fr/app/id6815960297">Télécharger sur l’App Store</a></p>
-      <p><a class="button" href="https://play.google.com/store/apps/details?id=fr.carbuplus.app">Disponible sur Google Play</a></p>
+  <main id="contenu">
+    <!-- Héros -->
+    <section class="heros" aria-labelledby="titre-principal">
+      <div class="conteneur">
+        <div class="heros-texte">
+          <p class="surtitre">Prix des carburants et bornes de recharge</p>
+          <h1 id="titre-principal">Trouvez la station qui vous fait <em>vraiment économiser</em></h1>
+          <p class="chapo">Carbu Plus compare les prix officiels des carburants autour de vous et sur votre trajet, en tenant compte du prix, de la distance et du détour.</p>
+          <div class="magasins">
+            <a class="magasin" href="https://apps.apple.com/fr/app/id6815960297">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.37 12.73c-.03-2.68 2.19-3.97 2.29-4.03-1.25-1.82-3.19-2.07-3.88-2.1-1.65-.17-3.22.97-4.06.97-.84 0-2.13-.95-3.5-.92-1.8.03-3.46 1.05-4.39 2.66-1.87 3.24-.48 8.04 1.34 10.67.89 1.29 1.95 2.73 3.34 2.68 1.34-.05 1.85-.87 3.47-.87 1.62 0 2.08.87 3.5.84 1.44-.03 2.36-1.31 3.24-2.6 1.02-1.49 1.44-2.94 1.47-3.01-.03-.01-2.81-1.08-2.84-4.29zM13.7 4.86c.74-.9 1.24-2.14 1.1-3.38-1.06.04-2.35.71-3.11 1.6-.68.79-1.28 2.05-1.12 3.27 1.18.09 2.39-.6 3.13-1.49z"/></svg>
+              <span><small>Télécharger dans</small> l’App Store</span>
+            </a>
+            <a class="magasin" href="https://play.google.com/store/apps/details?id=fr.carbuplus.app">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.6 1.8c-.24.25-.38.64-.38 1.14v18.12c0 .5.14.89.38 1.14l.06.06L13.8 12.1v-.24L3.66 1.74l-.06.06zM17.18 15.48 13.8 12.1v-.24l3.38-3.38.08.04 4 2.27c1.14.65 1.14 1.71 0 2.36l-4 2.27-.08.06zM17.26 15.42 13.8 11.98 3.6 22.2c.38.4 1 .45 1.7.05l11.96-6.83M17.26 8.54 5.3 1.71c-.7-.4-1.32-.35-1.7.05L13.8 11.98l3.46-3.44z"/></svg>
+              <span><small>Disponible sur</small> Google Play</span>
+            </a>
+          </div>
+          <ul class="garanties">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="#E6F6EC"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#047A38" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Gratuite</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="#E6F6EC"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#047A38" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sans publicité</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="#E6F6EC"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#047A38" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sans compte</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="#E6F6EC"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#047A38" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>iPhone avec CarPlay et Android</li>
+          </ul>
+        </div>
+
+        <div class="heros-visuel">
+          <div class="telephone telephone--arriere">
+            <img src="assets/captures/fiche-station.webp" width="372" height="806" alt="Fiche d’une station dans Carbu Plus : prix officiels de chaque carburant avec leur âge, horaires et services" decoding="async">
+          </div>
+          <div class="telephone telephone--avant">
+            <img src="assets/captures/carte.webp" width="372" height="806" alt="Carte des stations autour de Lyon avec le prix du gazole, et la station conseillée par le tri Meilleur choix" fetchpriority="high">
+          </div>
+          <p class="puce-flottante puce-flottante--1">
+            <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="9" fill="#0F1B21"/><path d="M14 20.5s-5.5-3.4-5.5-7.2A3 3 0 0 1 14 11.6a3 3 0 0 1 5.5 1.7c0 3.8-5.5 7.2-5.5 7.2z" fill="#19E467"/></svg>
+            <span>Meilleur choix<br><span class="visuellement-cache"> : </span>prix, distance et détour</span>
+          </p>
+          <p class="puce-flottante puce-flottante--2">
+            <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="9" fill="#E6F6EC"/><path d="M14 6.5l5.5 2.3v4c0 3.5-2.3 6.4-5.5 7.7-3.2-1.3-5.5-4.2-5.5-7.7v-4L14 6.5z" fill="none" stroke="#047A38" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.4 13.4 1.9 1.9 3.4-3.6" fill="none" stroke="#047A38" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Prix officiels<br><span class="visuellement-cache"> : </span>avec l’âge de chaque prix</span>
+          </p>
+        </div>
+      </div>
     </section>
 
-    <section class="card" id="assistance" aria-labelledby="assistance-titre">
-      <p class="eyebrow">Assistance Carbu Plus</p>
-      <h2 id="assistance-titre">Une question ?</h2>
-      <p>Besoin d’aide avec Carbu Plus ? Consultez les <a href="assistance/">questions fréquentes</a> ou contactez-nous : nous vous répondrons dès que possible.</p>
-      <a class="button" href="mailto:discount421@outlook.fr?subject=Assistance%20Carbu%20Plus">Contacter l’assistance</a>
-      <p class="small muted">Ou écrivez-nous à <a href="mailto:discount421@outlook.fr">discount421@outlook.fr</a></p>
+    <!-- Bande des trois atouts -->
+    <section class="atouts" aria-label="Les atouts de Carbu Plus">
+      <div class="conteneur">
+        <ul>
+          <li class="atout">
+            <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="m8.8 12 2.3 2.3 4.2-4.5"/></svg></span>
+            <h2>Prix officiels</h2>
+            <p>Les prix officiels des carburants, avec l’âge de chaque prix. En France, ils viennent du flux officiel prix-carburants.gouv.fr.</p>
+          </li>
+          <li class="atout">
+            <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
+            <h2>Gratuite, sans pub, sans compte</h2>
+            <p>Ouvrez l’appli et comparez tout de suite. Elle est gratuite, sans aucune publicité, et ne demande aucun compte.</p>
+          </li>
+          <li class="atout">
+            <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13 6.6 7.6A2 2 0 0 1 8.5 6.3h7a2 2 0 0 1 1.9 1.3l2.1 5.4"/><rect x="3" y="13" width="18" height="5" rx="1.6"/><path d="M6 18v1.8M18 18v1.8"/><circle cx="7.3" cy="15.5" r=".6" fill="currentColor"/><circle cx="16.7" cy="15.5" r=".6" fill="currentColor"/></svg></span>
+            <h2>Avec CarPlay</h2>
+            <p>Sur iPhone, Carbu Plus s’affiche sur l’écran de votre voiture compatible CarPlay. L’appli existe aussi sur Android.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Fonctions -->
+    <section class="section" id="fonctions" aria-labelledby="titre-fonctions">
+      <div class="conteneur">
+        <div class="entete-section">
+          <span class="etiquette">Fonctions</span>
+          <h2 id="titre-fonctions">Le bon plein, au bon endroit</h2>
+          <p>Comparer, choisir, être prévenu : tout ce qu’il faut pour payer moins cher, sans détour inutile.</p>
+        </div>
+
+        <div class="fonctions">
+          <article class="fonction">
+            <div class="fonction-texte">
+              <span class="etiquette">Meilleur choix</span>
+              <h3>La station qui vous fait vraiment économiser</h3>
+              <p>La station la moins chère n’est pas toujours la meilleure affaire si elle est loin. Le tri « Meilleur choix » tient compte du prix, de la distance et du détour pour vous montrer celle qui fait vraiment baisser la note.</p>
+              <ul class="tris" aria-label="Les trois tris de l’appli">
+                <li>Moins cher</li>
+                <li>Plus proche</li>
+                <li class="actif">Meilleur choix</li>
+              </ul>
+            </div>
+            <div class="fonction-visuel">
+              <img class="zoom" src="assets/captures/meilleur-choix.webp" width="346" height="232" loading="lazy" decoding="async" alt="Panneau de l’appli avec les tris Moins cher, Plus proche et Meilleur choix, et la station conseillée avec son prix au litre">
+            </div>
+          </article>
+
+          <article class="fonction">
+            <div class="fonction-texte">
+              <span class="etiquette">Sur ma route</span>
+              <h3>Les stations sur votre trajet</h3>
+              <p>Avec « Sur ma route », Carbu Plus affiche les stations le long de votre itinéraire, avec le détour de chacune. Vous voyez d’un coup d’œil si un plein moins cher vaut le crochet.</p>
+            </div>
+            <div class="fonction-visuel">
+              <svg class="illustration-route" viewBox="0 0 480 400" width="480" height="400" role="img" aria-labelledby="titre-illustration-route">
+                <title id="titre-illustration-route">Illustration : un trajet du départ à l’arrivée, avec les stations le long de la route et le détour affiché</title>
+                <defs>
+                  <filter id="ombre-puce" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0E1A20" flood-opacity=".18"/></filter>
+                </defs>
+                <rect width="480" height="400" rx="22" fill="#F6FAF7"/>
+                <g fill="#E3EEE7"><rect x="20" y="20" width="70" height="56" rx="10"/><rect x="132" y="20" width="200" height="56" rx="10"/><rect x="380" y="110" width="80" height="120" rx="10"/><rect x="20" y="118" width="70" height="100" rx="10"/><rect x="380" y="290" width="80" height="90" rx="10"/><rect x="200" y="300" width="120" height="80" rx="10"/></g>
+                <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-width="14"><path d="M-10 96H490"/><path d="M110-10V410"/><path d="M-10 270C120 250 300 300 490 280"/><path d="M360-10C340 120 380 260 352 410"/></g>
+                <path d="M70 340C140 300 150 220 230 200S360 150 410 70" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+                <path d="M70 340C140 300 150 220 230 200S360 150 410 70" fill="none" stroke="#047A38" stroke-width="9" stroke-linecap="round"/>
+                <path d="M236 204Q270 232 296 250" fill="none" stroke="#047A38" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/>
+                <circle cx="70" cy="340" r="11" fill="#FFFFFF" stroke="#0E1A20" stroke-width="5"/>
+                <circle cx="410" cy="70" r="14" fill="#0E1A20"/><circle cx="410" cy="70" r="5" fill="#19E467"/>
+                <g font-size="15" font-weight="700" fill="#0E1A20"><text x="92" y="366">Départ</text><text x="340" y="42">Arrivée</text></g>
+                <g filter="url(#ombre-puce)">
+                  <g transform="translate(146 262)"><path d="M-22-50h44a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10H6l-6 8-6-8h-16a10 10 0 0 1-10-10v-18a10 10 0 0 1 10-10z" fill="#FFFFFF"/><path d="M0-43c4 5.5 6.5 9 6.5 12.3a6.5 6.5 0 0 1-13 0C-6.5-34-4-37.5 0-43z" fill="#047A38"/></g>
+                  <g transform="translate(331 158)"><path d="M-22-50h44a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10H6l-6 8-6-8h-16a10 10 0 0 1-10-10v-18a10 10 0 0 1 10-10z" fill="#FFFFFF"/><path d="M0-43c4 5.5 6.5 9 6.5 12.3a6.5 6.5 0 0 1-13 0C-6.5-34-4-37.5 0-43z" fill="#047A38"/></g>
+                  <g transform="translate(300 262)"><path d="M-22-50h44a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10H6l-6 8-6-8h-16a10 10 0 0 1-10-10v-18a10 10 0 0 1 10-10z" fill="#0F1B21"/><path d="M0-43c4 5.5 6.5 9 6.5 12.3a6.5 6.5 0 0 1-13 0C-6.5-34-4-37.5 0-43z" fill="#19E467"/></g>
+                  <g transform="translate(300 262)"><rect x="-68" y="12" width="136" height="34" rx="17" fill="#FFFFFF"/><text x="0" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#047A38">Détour affiché</text></g>
+                </g>
+              </svg>
+            </div>
+          </article>
+
+          <article class="fonction">
+            <div class="fonction-texte">
+              <span class="etiquette">Alertes de prix</span>
+              <h3>Prévenu quand le prix baisse</h3>
+              <p>Choisissez votre carburant et le prix qui vous convient : Carbu Plus vous prévient quand il passe sous votre prix. Plus besoin de vérifier tous les jours.</p>
+            </div>
+            <div class="fonction-visuel">
+              <div class="telephone">
+                <img src="assets/captures/alertes.webp" width="372" height="806" loading="lazy" decoding="async" alt="Écran Nouvelle alerte : prévenez-moi si le gazole passe sous 2,360 €/L, à moins de 10 km de ma position">
+              </div>
+            </div>
+          </article>
+
+          <article class="fonction">
+            <div class="fonction-texte">
+              <span class="etiquette">Bornes de recharge</span>
+              <h3>Les bornes autour de vous</h3>
+              <p>En voiture électrique, Carbu Plus vous montre où se trouvent les bornes de recharge, dans 9 pays.</p>
+              <p class="mention">L’appli n’affiche ni le prix ni la disponibilité des bornes.</p>
+            </div>
+            <div class="fonction-visuel">
+              <div class="telephone">
+                <img src="assets/captures/bornes.webp" width="372" height="806" loading="lazy" decoding="async" alt="Carte des bornes de recharge autour de Lyon, avec la puissance de chaque borne">
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <ul class="aussi" aria-label="Et aussi">
+          <li>
+            <h3>Fiche station complète</h3>
+            <p>Tous les prix de la station, l’itinéraire, les horaires quand ils sont publiés et, en France, les services.</p>
+          </li>
+          <li>
+            <h3>Favoris</h3>
+            <p>Gardez vos stations habituelles sous la main et retrouvez leurs prix en un geste.</p>
+          </li>
+          <li>
+            <h3>Six carburants</h3>
+            <p>Gazole, SP95-E10, SP95, SP98, E85 et GPLc.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Pays couverts -->
+    <section class="section section--douce" id="pays" aria-labelledby="titre-pays">
+      <div class="conteneur">
+        <div class="entete-section">
+          <span class="etiquette">Pays couverts</span>
+          <h2 id="titre-pays">Jusqu’à 6 pays pour les carburants, 9 pour les bornes</h2>
+          <p>Les pays couverts pour les prix des carburants dépendent de l’appareil : 6 sur iPhone, 4 sur Android.</p>
+        </div>
+
+        <div class="pays-grille">
+          <table class="tableau-pays">
+            <caption class="visuellement-cache">Couverture par pays et par appareil</caption>
+            <thead>
+              <tr>
+                <th scope="col">Pays</th>
+                <th scope="col">Carburants<br>iPhone</th>
+                <th scope="col">Carburants<br>Android</th>
+                <th scope="col">Bornes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">France</th><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td></tr>
+              <tr><th scope="row">Espagne</th><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td></tr>
+              <tr><th scope="row">Italie</th><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td><td><span class="non"><span class="visuellement-cache">Non</span></span></td></tr>
+              <tr><th scope="row">Portugal</th><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td><td><span class="non"><span class="visuellement-cache">Non</span></span></td><td><span class="non"><span class="visuellement-cache">Non</span></span></td></tr>
+              <tr><th scope="row">Allemagne</th><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td><td><span class="non"><span class="visuellement-cache">Non</span></span></td><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td></tr>
+              <tr><th scope="row">Slovénie</th><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td></tr>
+              <tr><th scope="row">Pays-Bas</th><td><span class="non"><span class="visuellement-cache">Non</span></span></td><td><span class="non"><span class="visuellement-cache">Non</span></span></td><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td></tr>
+              <tr><th scope="row">Belgique</th><td><span class="non"><span class="visuellement-cache">Non</span></span></td><td><span class="non"><span class="visuellement-cache">Non</span></span></td><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td></tr>
+              <tr><th scope="row">Luxembourg</th><td><span class="non"><span class="visuellement-cache">Non</span></span></td><td><span class="non"><span class="visuellement-cache">Non</span></span></td><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td></tr>
+              <tr><th scope="row">Finlande</th><td><span class="non"><span class="visuellement-cache">Non</span></span></td><td><span class="non"><span class="visuellement-cache">Non</span></span></td><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td></tr>
+              <tr><th scope="row">Grèce</th><td><span class="non"><span class="visuellement-cache">Non</span></span></td><td><span class="non"><span class="visuellement-cache">Non</span></span></td><td><span class="oui"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.3 2.8 2.8 6-6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visuellement-cache">Oui</span></span></td></tr>
+            </tbody>
+          </table>
+
+          <div class="chiffres">
+            <div class="chiffre">
+              <strong>6</strong>
+              <h3>pays pour les carburants sur iPhone</h3>
+              <p>France, Espagne, Italie, Portugal, Allemagne et Slovénie, avec l’âge de chaque prix.</p>
+            </div>
+            <div class="chiffre">
+              <strong>4</strong>
+              <h3>pays pour les carburants sur Android</h3>
+              <p>France, Espagne, Italie et Slovénie, avec l’âge de chaque prix.</p>
+            </div>
+            <div class="chiffre">
+              <strong>9</strong>
+              <h3>pays pour les bornes de recharge</h3>
+              <p>L’emplacement des bornes, sans leur prix ni leur disponibilité.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions fréquentes -->
+    <section class="section" id="questions" aria-labelledby="titre-questions">
+      <div class="conteneur">
+        <div class="entete-section">
+          <span class="etiquette">Questions fréquentes</span>
+          <h2 id="titre-questions">Vos questions, nos réponses</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Carbu Plus est-elle vraiment gratuite ?</summary>
+            <p>Oui. L’appli est gratuite et sans publicité, et aucun compte n’est nécessaire pour l’utiliser.</p>
+          </details>
+          <details>
+            <summary>D’où viennent les prix des carburants ?</summary>
+            <p>Carbu Plus affiche les prix officiels des carburants. En France, ils proviennent du flux officiel prix-carburants.gouv.fr. L’âge de chaque prix est indiqué, pour savoir s’il est récent.</p>
+          </details>
+          <details>
+            <summary>Dans quels pays fonctionne Carbu Plus ?</summary>
+            <p>Les prix des carburants couvrent la France, l’Espagne, l’Italie, le Portugal, l’Allemagne et la Slovénie sur iPhone, et la France, l’Espagne, l’Italie et la Slovénie sur Android. Les bornes de recharge couvrent 9 pays : France, Espagne, Slovénie, Allemagne, Pays-Bas, Belgique, Luxembourg, Finlande et Grèce.</p>
+          </details>
+          <details>
+            <summary>Comment fonctionne le tri « Meilleur choix » ?</summary>
+            <p>Il tient compte du prix, de la distance et du détour pour vous montrer la station qui vous fait vraiment économiser. Vous pouvez aussi trier par « Moins cher » ou par « Plus proche ».</p>
+          </details>
+          <details>
+            <summary>L’appli indique-t-elle le prix des bornes de recharge ?</summary>
+            <p>Non. Carbu Plus vous montre où se trouvent les bornes de recharge dans 9 pays, mais n’affiche ni leur prix ni leur disponibilité.</p>
+          </details>
+          <p class="faq-suite">Une autre question ? <a href="assistance/">Consultez l’assistance</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appel final -->
+    <section class="appel" id="telecharger" aria-labelledby="titre-telecharger">
+      <div class="conteneur">
+        <div class="appel-carte">
+          <img src="assets/carbuplus-256.png" alt="" width="80" height="80" loading="lazy" decoding="async">
+          <h2 id="titre-telecharger">Votre prochain plein, au meilleur prix</h2>
+          <p>Téléchargez Carbu Plus : gratuite, sans publicité et sans compte. Sur iPhone avec CarPlay, et sur Android.</p>
+          <div class="magasins">
+            <a class="magasin" href="https://apps.apple.com/fr/app/id6815960297">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.37 12.73c-.03-2.68 2.19-3.97 2.29-4.03-1.25-1.82-3.19-2.07-3.88-2.1-1.65-.17-3.22.97-4.06.97-.84 0-2.13-.95-3.5-.92-1.8.03-3.46 1.05-4.39 2.66-1.87 3.24-.48 8.04 1.34 10.67.89 1.29 1.95 2.73 3.34 2.68 1.34-.05 1.85-.87 3.47-.87 1.62 0 2.08.87 3.5.84 1.44-.03 2.36-1.31 3.24-2.6 1.02-1.49 1.44-2.94 1.47-3.01-.03-.01-2.81-1.08-2.84-4.29zM13.7 4.86c.74-.9 1.24-2.14 1.1-3.38-1.06.04-2.35.71-3.11 1.6-.68.79-1.28 2.05-1.12 3.27 1.18.09 2.39-.6 3.13-1.49z"/></svg>
+              <span><small>Télécharger dans</small> l’App Store</span>
+            </a>
+            <a class="magasin" href="https://play.google.com/store/apps/details?id=fr.carbuplus.app">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.6 1.8c-.24.25-.38.64-.38 1.14v18.12c0 .5.14.89.38 1.14l.06.06L13.8 12.1v-.24L3.66 1.74l-.06.06zM17.18 15.48 13.8 12.1v-.24l3.38-3.38.08.04 4 2.27c1.14.65 1.14 1.71 0 2.36l-4 2.27-.08.06zM17.26 15.42 13.8 11.98 3.6 22.2c.38.4 1 .45 1.7.05l11.96-6.83M17.26 8.54 5.3 1.71c-.7-.4-1.32-.35-1.7.05L13.8 11.98l3.46-3.44z"/></svg>
+              <span><small>Disponible sur</small> Google Play</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <nav aria-label="Liens utiles">
-      <a href="assistance/">Assistance</a>
-      <a href="confidentialite/">Politique de confidentialité</a>
-      <a href="suppression-compte/">Suppression de compte</a>
-    </nav>
-    <p>Prix officiels : prix-carburants.gouv.fr · Enseignes © les contributeurs d’OpenStreetMap</p>
+  <footer class="pied">
+    <div class="conteneur">
+      <nav aria-label="Liens utiles">
+        <ul>
+          <li><a href="assistance/">Assistance</a></li>
+          <li><a href="confidentialite/">Confidentialité</a></li>
+          <li><a href="suppression-compte/">Suppression de compte</a></li>
+        </ul>
+      </nav>
+      <p>Prix officiels : prix-carburants.gouv.fr · Enseignes © les contributeurs d’OpenStreetMap</p>
+    </div>
   </footer>
 </body>
 </html>
