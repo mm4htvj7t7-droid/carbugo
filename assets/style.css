@@ -114,3 +114,9 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 10px;
 footer nav a { color: var(--secondary); text-decoration: none; }
 footer nav a:hover, footer nav a[aria-current="page"] { color: var(--ink); }
 footer p { margin: 0; }
+
+/* Bloc de téléchargement des pages secondaires */
+.liens-magasins { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 0; }
+.liens-magasins .button + .button { margin-top: 0; }
+.card.telecharger p { margin-bottom: 0; }
+.card.telecharger .liens-magasins { margin-top: 14px; }
