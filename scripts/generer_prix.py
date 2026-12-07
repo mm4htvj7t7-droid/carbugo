@@ -35,8 +35,12 @@ def norm(s):
 
 def charger():
     req = urllib.request.Request(URL, headers={"User-Agent": "carbuplus.fr-generateur"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return json.load(r)
+    with urllib.request.urlopen(req, timeout=180) as r:
+        brut = r.read()
+    if brut[:2] == b"\x1f\x8b":
+        import gzip
+        brut = gzip.decompress(brut)
+    return json.loads(brut.decode("utf-8"))
 
 
 def parse_date(v):
