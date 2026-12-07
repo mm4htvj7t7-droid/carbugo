@@ -1,0 +1,48 @@
+# Génère chaque jour les pages « prix des carburants » à partir des données ouvertes
+# (data.gouv.fr, Licence Ouverte). Gratuit. Le mode « essai » n'écrit rien.
+name: Prix des carburants
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "essai (n'écrit rien) ou publier"
+        default: essai
+  schedule:
+    - cron: "40 5 * * *"   # tous les jours, vers 6 h 40 / 7 h 40 à Paris
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prix-carburants
+  cancel-in-progress: false
+
+jobs:
+  generer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Essai (aucune écriture)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode != 'publier' }}
+        run: python3 scripts/generer_prix.py --essai
+      - name: Publication
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'publier') || (github.event_name == 'schedule' && hashFiles('scripts/PUBLICATION_ACTIVEE') != '') }}
+        run: |
+          python3 scripts/generer_prix.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prix-carburants sitemap.xml
+          if git diff --cached --quiet; then echo "Rien à publier."; exit 0; fi
+          # Un seul commit automatique à la fois : on remplace celui de la veille
+          # s'il est tout en haut, pour ne pas empiler les pages générées dans l'historique.
+          if [ "$(git log -1 --format=%an)" = "github-actions[bot]" ]; then
+            git commit --amend -m "Pages de prix générées automatiquement (données ouvertes data.gouv.fr)"
+            git push --force-with-lease
+          else
+            git commit -m "Pages de prix générées automatiquement (données ouvertes data.gouv.fr)"
+            git push
+          fi
