@@ -153,10 +153,10 @@ def bloc_appli(ct):
 """
 
 
-def bloc_source(releve):
+def bloc_source(releve, zone="de la commune"):
     return f"""    <section>
       <h2>Source et méthode</h2>
-      <p class="muted">Données : <a href="{SOURCE_PAGE}">« Prix des carburants en France – flux instantané »</a> (data.gouv.fr, Licence Ouverte 2.0), relevé du {fmt_date(releve)}. Chaque station déclare ses prix ; seuls les prix mis à jour depuis moins de {AGE_MAX_JOURS} jours sont retenus. La moyenne est une moyenne simple des stations de la commune, sans pondération par le trafic. Page mise à jour automatiquement chaque jour.</p>
+      <p class="muted">Données : <a href="{SOURCE_PAGE}">« Prix des carburants en France – flux instantané »</a> (data.gouv.fr, Licence Ouverte 2.0), relevé du {fmt_date(releve)}. Chaque station déclare ses prix ; seuls les prix mis à jour depuis moins de {AGE_MAX_JOURS} jours sont retenus. La moyenne est une moyenne simple des stations {zone}, sans pondération par le trafic. Page mise à jour automatiquement chaque jour.</p>
     </section>
 """
 
@@ -246,7 +246,7 @@ def page_autoroute(stations, releve, maintenant):
     g = res["gazole"]
     ecart = (g[1] - g[2]) * 100
     reponse = (f"Au {releve.astimezone(PARIS).strftime('%d/%m/%Y')}, le gazole coûte en moyenne {eur2(g[1])} le litre sur autoroute contre {eur2(g[2])} hors autoroute en France : "
-               f"{abs(ecart):.1f} centimes de {'plus' if ecart >= 0 else 'moins'} sur autoroute.".replace(".", ","))
+               f"{abs(ecart):.1f}".replace(".", ",") + f" centimes de {'plus' if ecart >= 0 else 'moins'} sur autoroute.")
     def ligne(lib, ma, mr, na, nr):
         ec = f"{(ma - mr) * 100:+.1f}".replace(".", ",")
         return f"<tr><td>{lib}</td><td>{eur(ma)}</td><td>{eur(mr)}</td><td>{ec} c</td><td>{na} / {nr}</td></tr>"
@@ -268,7 +268,7 @@ def page_autoroute(stations, releve, maintenant):
     </section>
 
 {bloc_appli("prix-autoroute")}
-{bloc_source(releve)}"""
+{bloc_source(releve, "de France")}"""
     h += pied(2)
     return h, res
 
