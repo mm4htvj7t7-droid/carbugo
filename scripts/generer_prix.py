@@ -223,7 +223,7 @@ def page_index(villes_ok, releve):
     <section>
       <h2>Choisir une ville</h2>
       <ul>{liste}</ul>
-      <p><a href="autoroute/">Combien coûte le carburant sur autoroute ?</a></p>
+      <p><a href="france/">Prix du gazole aujourd’hui : moyenne nationale</a> · <a href="autoroute/">Combien coûte le carburant sur autoroute ?</a></p>
     </section>
 
 {bloc_appli("prix-index")}
@@ -273,6 +273,58 @@ def page_autoroute(stations, releve, maintenant):
     return h, res
 
 
+def page_france(stations, villes_ok, releve, maintenant):
+    """Page nationale « prix du gazole / carburants aujourd'hui »."""
+    pv = prix_valides(stations, maintenant)
+    res = {}
+    for c, lib in CARBURANTS:
+        L = [p for p, s, d in pv[c]]
+        if len(L) >= 100:
+            L.sort()
+            res[c] = (lib, sum(L) / len(L), L[len(L) // 2], len(L))
+    if "gazole" not in res or "e10" not in res:
+        return None
+    jour = releve.astimezone(PARIS).strftime("%d/%m/%Y")
+    g, e = res["gazole"], res["e10"]
+    reponse = (f"Au {jour}, le gazole coûte en moyenne {eur2(g[1])} le litre en France (prix médian {eur2(g[2])}) "
+               f"et le SP95-E10 {eur2(e[1])} (médian {eur2(e[2])}). Relevé du {fmt_date(releve)}, sur {g[3]} stations pour le gazole.")
+    lignes = "".join(f"<tr><td>{lib}</td><td>{eur(moy)}</td><td>{eur(med)}</td><td>{n}</td></tr>" for lib, moy, med, n in res.values())
+    titre = "Prix du gazole aujourd’hui en France : moyenne nationale du jour"
+    desc = f"Prix du gazole aujourd’hui : {eur2(g[1])} le litre en moyenne en France, SP95-E10 {eur2(e[1])} (relevé officiel du {jour}). Moyenne et médiane par carburant, source data.gouv.fr."
+    villes = "".join(f'<li><a href="../{slug}/">{html.escape(nom)}</a> — gazole {eur2(r["gazole"][1]) if "gazole" in r else "n.c."}</li>' for nom, slug, r in villes_ok[:12])
+    h = entete(titre, desc, "prix-carburants/france/", 2)
+    h += f"""
+    <p><a href="../">← Prix des carburants par ville</a></p>
+    <h1>Prix du gazole aujourd’hui en France</h1>
+    <p class="lead"><strong>{html.escape(reponse)}</strong></p>
+    <section>
+      <h2>Prix moyens nationaux par carburant</h2>
+      <table>
+        <thead><tr><th>Carburant</th><th>Moyenne</th><th>Médiane</th><th>Stations</th></tr></thead>
+        <tbody>{lignes}</tbody>
+      </table>
+      <p class="muted">La médiane est le prix du milieu : la moitié des stations est moins chère. Moyenne simple des prix déclarés par les stations, recalculée chaque jour.</p>
+    </section>
+    <section>
+      <h2>Et dans votre ville ?</h2>
+      <ul>{villes}</ul>
+      <p><a href="../">Toutes les villes</a> · <a href="../autoroute/">Prix sur autoroute</a></p>
+    </section>
+
+{bloc_appli("prix-france")}
+    <section>
+      <h2>Questions fréquentes</h2>
+      <h3>Quel est le prix du gazole aujourd’hui ?</h3>
+      <p class="muted">{html.escape(f"{eur2(g[1])} le litre en moyenne en France au {jour}. Le prix réel dépend de la station : consultez la page de votre ville ou l’appli pour voir les stations les moins chères autour de vous.")}</p>
+      <h3>Pourquoi le prix varie-t-il d’une station à l’autre ?</h3>
+      <p class="muted">Chaque station fixe librement son prix. Il varie selon la région, le type de station et le réseau.</p>
+    </section>
+
+{bloc_source(releve, "de France")}"""
+    h += pied(2)
+    return h
+
+
 def maj_sitemap(urls, aujourdhui):
     chemin = os.path.join(RACINE, "sitemap.xml")
     txt = open(chemin, encoding="utf-8").read()
@@ -320,6 +372,10 @@ def main():
     if h:
         pages["prix-carburants/autoroute/index.html"] = h
         print("AUTOROUTE : " + " ; ".join(f"{v[0]} A {v[1]:.3f} / R {v[2]:.3f} (n={v[3]}/{v[4]})" for v in res.values()))
+    h = page_france(brut, ok, releve, maintenant)
+    if h:
+        pages["prix-carburants/france/index.html"] = h
+        print("FRANCE : page nationale générée")
     print(f"{len(pages)} pages prêtes.")
     if essai:
         print("Mode essai : rien n'est écrit.")
