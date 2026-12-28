@@ -96,7 +96,25 @@ def fmt_date(d):
     return d.astimezone(PARIS).strftime("%d/%m/%Y à %H h %M")
 
 
-def entete(titre, desc, chemin, profondeur):
+def jsonld(titre, desc, chemin, fil, faq, releve):
+    """Données structurées fidèles au contenu visible : fil d'ariane, page datée, questions."""
+    canon = "https://carbuplus.fr/" + chemin
+    graphe = [
+        {"@type": "WebPage", "@id": canon, "url": canon, "name": titre, "description": desc,
+         "inLanguage": "fr-FR", "dateModified": releve.astimezone(PARIS).isoformat(timespec="minutes"),
+         "isPartOf": {"@type": "WebSite", "name": "Carbu Plus", "url": "https://carbuplus.fr/"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": "https://carbuplus.fr/" + u}
+            for i, (n, u) in enumerate(fil)]},
+    ]
+    if faq:
+        graphe.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+    donnees = json.dumps({"@context": "https://schema.org", "@graph": graphe}, ensure_ascii=False).replace("</", "<\\/")
+    return f'  <script type="application/ld+json">{donnees}</script>\n'
+
+
+def entete(titre, desc, chemin, profondeur, ld=""):
     r = "../" * profondeur
     canon = "https://carbuplus.fr/" + chemin
     return f"""<!doctype html>
@@ -118,7 +136,7 @@ def entete(titre, desc, chemin, profondeur):
   <meta property="og:title" content="{html.escape(titre)}">
   <meta property="og:description" content="{html.escape(desc)}">
   <meta property="og:image" content="https://carbuplus.fr/assets/carbuplus-256.png">
-</head>
+{ld}</head>
 <body>
   <main class="doc">
     <a class="brand" href="{r}"><img src="{r}assets/carbuplus-256.png" alt="" width="56" height="56"><span>Carbu Plus</span></a>
@@ -187,7 +205,12 @@ def page_ville(nom, slug, dep, stations, releve, maintenant):
     titre = f"Prix des carburants à {nom} aujourd’hui : gazole, SP95-E10, SP98"
     desc = f"Prix du jour à {nom} : " + ", ".join(f"{resume[c][0]} {eur2(resume[c][1])}" for c in ('gazole', 'e10') if c in resume) + f" en moyenne (relevé du {releve.astimezone(PARIS).strftime('%d/%m/%Y')}). Stations les moins chères, source officielle."
     chemin = f"prix-carburants/{slug}/"
-    h = entete(titre, desc, chemin, 2)
+    q1 = f"Où trouver le carburant le moins cher à {nom} ?"
+    a1 = "Les stations les moins chères de chaque carburant sont listées sur la page, avec la date de leur relevé. Les prix changent chaque jour : l’appli Carbu Plus les affiche autour de vous, avec l’âge de chaque prix."
+    q2, a2 = "D’où viennent ces prix ?", "Du flux officiel « Prix des carburants en France », publié en données ouvertes. Carbu Plus n’est pas l’auteur des prix : ce sont ceux déclarés par les stations."
+    ld = jsonld(titre, desc, chemin, [("Carbu Plus", ""), ("Prix des carburants", "prix-carburants/"), (nom, chemin)],
+                [(f"Quel est le prix des carburants à {nom} aujourd’hui ?", reponse), (q1, a1), (q2, a2)], releve)
+    h = entete(titre, desc, chemin, 2, ld)
     h += f"""
     <p><a href="../">← Prix des carburants par ville</a></p>
     <h1>Prix des carburants à {html.escape(nom)}</h1>
@@ -201,10 +224,10 @@ def page_ville(nom, slug, dep, stations, releve, maintenant):
 {bloc_appli("prix-" + slug)}
     <section>
       <h2>Questions fréquentes</h2>
-      <h3>Où trouver le carburant le moins cher à {html.escape(nom)} ?</h3>
-      <p class="muted">Les stations les moins chères de chaque carburant sont listées ci-dessus, avec la date de leur relevé. Les prix changent chaque jour : l’appli Carbu Plus les affiche autour de vous, avec l’âge de chaque prix.</p>
-      <h3>D’où viennent ces prix ?</h3>
-      <p class="muted">Du flux officiel « Prix des carburants en France », publié en données ouvertes. Carbu Plus n’est pas l’auteur des prix : ce sont ceux déclarés par les stations.</p>
+      <h3>{html.escape(q1)}</h3>
+      <p class="muted">{html.escape(a1)}</p>
+      <h3>{html.escape(q2)}</h3>
+      <p class="muted">{html.escape(a2)}</p>
     </section>
 
 {bloc_source(releve)}"""
@@ -215,7 +238,8 @@ def page_ville(nom, slug, dep, stations, releve, maintenant):
 def page_index(villes_ok, releve):
     titre = "Prix des carburants par ville : gazole, SP95-E10, SP98 du jour"
     desc = f"Prix des carburants du jour dans les 50 plus grandes villes de France, relevé officiel du {releve.astimezone(PARIS).strftime('%d/%m/%Y')} : moyenne, stations les moins chères."
-    h = entete(titre, desc, "prix-carburants/", 1)
+    ld = jsonld(titre, desc, "prix-carburants/", [("Carbu Plus", ""), ("Prix des carburants", "prix-carburants/")], None, releve)
+    h = entete(titre, desc, "prix-carburants/", 1, ld)
     liste = "".join(f'<li><a href="{slug}/">{html.escape(nom)}</a> — gazole {eur2(r["gazole"][1]) if "gazole" in r else "n.c."}, SP95-E10 {eur2(r["e10"][1]) if "e10" in r else "n.c."}</li>' for nom, slug, r in villes_ok)
     h += f"""
     <h1>Prix des carburants par ville</h1>
@@ -253,7 +277,9 @@ def page_autoroute(stations, releve, maintenant):
     lignes = "".join(ligne(*v) for v in res.values())
     titre = "Prix du carburant sur autoroute : l’écart mesuré aujourd’hui"
     desc = f"Écart de prix entre stations d’autoroute et stations hors autoroute, mesuré le {releve.astimezone(PARIS).strftime('%d/%m/%Y')} sur les données officielles : gazole, SP95-E10, SP98."
-    h = entete(titre, desc, "prix-carburants/autoroute/", 2)
+    ld = jsonld(titre, desc, "prix-carburants/autoroute/", [("Carbu Plus", ""), ("Prix des carburants", "prix-carburants/"), ("Autoroute", "prix-carburants/autoroute/")],
+                [("Combien coûte le carburant sur autoroute par rapport au reste de la France ?", reponse)], releve)
+    h = entete(titre, desc, "prix-carburants/autoroute/", 2, ld)
     h += f"""
     <p><a href="../">← Prix des carburants par ville</a></p>
     <h1>Prix du carburant sur autoroute : l’écart du jour</h1>
@@ -292,7 +318,11 @@ def page_france(stations, villes_ok, releve, maintenant):
     titre = "Prix du gazole aujourd’hui en France : moyenne nationale du jour"
     desc = f"Prix du gazole aujourd’hui : {eur2(g[1])} le litre en moyenne en France, SP95-E10 {eur2(e[1])} (relevé officiel du {jour}). Moyenne et médiane par carburant, source data.gouv.fr."
     villes = "".join(f'<li><a href="../{slug}/">{html.escape(nom)}</a> — gazole {eur2(r["gazole"][1]) if "gazole" in r else "n.c."}</li>' for nom, slug, r in villes_ok[:12])
-    h = entete(titre, desc, "prix-carburants/france/", 2)
+    qa = f"{eur2(g[1])} le litre en moyenne en France au {jour}. Le prix réel dépend de la station : consultez la page de votre ville ou l’appli pour voir les stations les moins chères autour de vous."
+    qb = "Chaque station fixe librement son prix. Il varie selon la région, le type de station et le réseau."
+    ld = jsonld(titre, desc, "prix-carburants/france/", [("Carbu Plus", ""), ("Prix des carburants", "prix-carburants/"), ("France", "prix-carburants/france/")],
+                [("Quel est le prix du gazole aujourd’hui ?", qa), ("Pourquoi le prix varie-t-il d’une station à l’autre ?", qb)], releve)
+    h = entete(titre, desc, "prix-carburants/france/", 2, ld)
     h += f"""
     <p><a href="../">← Prix des carburants par ville</a></p>
     <h1>Prix du gazole aujourd’hui en France</h1>
