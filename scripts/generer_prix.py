@@ -247,7 +247,7 @@ def page_index(villes_ok, releve):
     <section>
       <h2>Choisir une ville</h2>
       <ul>{liste}</ul>
-      <p><a href="france/">Prix du gazole aujourd’hui : moyenne nationale</a> · <a href="autoroute/">Combien coûte le carburant sur autoroute ?</a></p>
+      <p><a href="france/">Prix du gazole aujourd’hui : moyenne nationale</a> · <a href="autoroute/">Combien coûte le carburant sur autoroute ?</a> · <a href="departements/">Département le moins cher</a></p>
     </section>
 
 {bloc_appli("prix-index")}
@@ -299,6 +299,96 @@ def page_autoroute(stations, releve, maintenant):
     return h, res
 
 
+DEPARTEMENTS = {
+    "01": "Ain", "02": "Aisne", "03": "Allier", "04": "Alpes-de-Haute-Provence", "05": "Hautes-Alpes",
+    "06": "Alpes-Maritimes", "07": "Ardèche", "08": "Ardennes", "09": "Ariège", "10": "Aube", "11": "Aude",
+    "12": "Aveyron", "13": "Bouches-du-Rhône", "14": "Calvados", "15": "Cantal", "16": "Charente",
+    "17": "Charente-Maritime", "18": "Cher", "19": "Corrèze", "2A": "Corse-du-Sud", "2B": "Haute-Corse",
+    "21": "Côte-d'Or", "22": "Côtes-d'Armor", "23": "Creuse", "24": "Dordogne", "25": "Doubs", "26": "Drôme",
+    "27": "Eure", "28": "Eure-et-Loir", "29": "Finistère", "30": "Gard", "31": "Haute-Garonne", "32": "Gers",
+    "33": "Gironde", "34": "Hérault", "35": "Ille-et-Vilaine", "36": "Indre", "37": "Indre-et-Loire",
+    "38": "Isère", "39": "Jura", "40": "Landes", "41": "Loir-et-Cher", "42": "Loire", "43": "Haute-Loire",
+    "44": "Loire-Atlantique", "45": "Loiret", "46": "Lot", "47": "Lot-et-Garonne", "48": "Lozère",
+    "49": "Maine-et-Loire", "50": "Manche", "51": "Marne", "52": "Haute-Marne", "53": "Mayenne",
+    "54": "Meurthe-et-Moselle", "55": "Meuse", "56": "Morbihan", "57": "Moselle", "58": "Nièvre", "59": "Nord",
+    "60": "Oise", "61": "Orne", "62": "Pas-de-Calais", "63": "Puy-de-Dôme", "64": "Pyrénées-Atlantiques",
+    "65": "Hautes-Pyrénées", "66": "Pyrénées-Orientales", "67": "Bas-Rhin", "68": "Haut-Rhin", "69": "Rhône",
+    "70": "Haute-Saône", "71": "Saône-et-Loire", "72": "Sarthe", "73": "Savoie", "74": "Haute-Savoie",
+    "75": "Paris", "76": "Seine-Maritime", "77": "Seine-et-Marne", "78": "Yvelines", "79": "Deux-Sèvres",
+    "80": "Somme", "81": "Tarn", "82": "Tarn-et-Garonne", "83": "Var", "84": "Vaucluse", "85": "Vendée",
+    "86": "Vienne", "87": "Haute-Vienne", "88": "Vosges", "89": "Yonne", "90": "Territoire de Belfort",
+    "91": "Essonne", "92": "Hauts-de-Seine", "93": "Seine-Saint-Denis", "94": "Val-de-Marne", "95": "Val-d'Oise",
+}
+MIN_STATIONS_DEP = 15      # un département n'est classé qu'avec 15 stations au moins
+
+
+def code_departement(cp):
+    cp = str(cp or "").strip()
+    if len(cp) != 5 or not cp.isdigit():
+        return None
+    if cp.startswith("20"):
+        return "2A" if cp < "20200" else "2B"
+    return cp[:2] if cp[:2] in DEPARTEMENTS else None
+
+
+def page_departements(stations, releve, maintenant):
+    """Classement des départements de métropole par prix moyen du gazole. Retourne (html, csv)."""
+    pv = prix_valides(stations, maintenant)
+    par = {}
+    for c in ("gazole", "e10"):
+        for p, s, d in pv[c]:
+            dep = code_departement(s.get("cp"))
+            if dep:
+                par.setdefault(dep, {}).setdefault(c, []).append(p)
+    lignes = []
+    for dep, v in par.items():
+        g, e = v.get("gazole", []), v.get("e10", [])
+        if len(g) >= MIN_STATIONS_DEP:
+            lignes.append((dep, DEPARTEMENTS[dep], sum(g) / len(g), len(g), (sum(e) / len(e)) if len(e) >= MIN_STATIONS_DEP else None))
+    if len(lignes) < 60:
+        return None, None
+    lignes.sort(key=lambda x: x[2])
+    jour = releve.astimezone(PARIS).strftime("%d/%m/%Y")
+    moins, plus = lignes[0], lignes[-1]
+    reponse = (f"Au {jour}, le département le moins cher pour le gazole est {moins[1]} ({moins[0]}), à {eur2(moins[2])} le litre en moyenne, "
+               f"et le plus cher est {plus[1]} ({plus[0]}), à {eur2(plus[2])} ({len(lignes)} départements classés, métropole).")
+    tr = "".join(f"<tr><td>{i}</td><td>{html.escape(nom)} ({dep})</td><td>{eur(g)}</td><td>{eur(e) if e else 'n.c.'}</td><td>{n}</td></tr>"
+                 for i, (dep, nom, g, n, e) in enumerate(lignes, 1))
+    titre = "Département où le gazole est le moins cher aujourd’hui : classement"
+    desc = f"Classement des {len(lignes)} départements de métropole par prix moyen du gazole au {jour} : le moins cher est {moins[1]} ({eur2(moins[2])}). Données officielles, fichier CSV."
+    qa = reponse
+    qb = f"Seuls les départements avec au moins {MIN_STATIONS_DEP} stations déclarant un prix récent sont classés. Le prix moyen est une moyenne simple des prix des stations du département, sans pondération par le trafic."
+    ld = jsonld(titre, desc, "prix-carburants/departements/", [("Carbu Plus", ""), ("Prix des carburants", "prix-carburants/"), ("Départements", "prix-carburants/departements/")],
+                [("Dans quel département le gazole est-il le moins cher ?", qa), ("Comment ce classement est-il calculé ?", qb)], releve)
+    h = entete(titre, desc, "prix-carburants/departements/", 2, ld)
+    h += f"""
+    <p><a href="../">← Prix des carburants par ville</a></p>
+    <h1>Gazole : le département le moins cher aujourd’hui</h1>
+    <p class="lead"><strong>{html.escape(reponse)}</strong></p>
+    <section>
+      <h2>Classement des départements, du moins cher au plus cher</h2>
+      <table>
+        <thead><tr><th>Rang</th><th>Département</th><th>Gazole (moyenne)</th><th>SP95-E10 (moyenne)</th><th>Stations (gazole)</th></tr></thead>
+        <tbody>{tr}</tbody>
+      </table>
+      <p><a href="departements.csv">Télécharger le classement en fichier CSV</a> (données ouvertes, à réutiliser en citant Carbu Plus et la source ci-dessous).</p>
+    </section>
+    <section>
+      <h2>Questions fréquentes</h2>
+      <h3>Dans quel département le gazole est-il le moins cher ?</h3>
+      <p class="muted">{html.escape(qa)}</p>
+      <h3>Comment ce classement est-il calculé ?</h3>
+      <p class="muted">{html.escape(qb)}</p>
+    </section>
+
+{bloc_appli("prix-departements")}
+{bloc_source(releve, "du département")}"""
+    h += pied(2)
+    csv = "rang;code_departement;departement;gazole_moyenne_eur_litre;nb_stations_gazole;sp95_e10_moyenne_eur_litre\n" + "".join(
+        f"{i};{dep};{nom};{g:.3f};{n};{'' if e is None else f'{e:.3f}'}\n" for i, (dep, nom, g, n, e) in enumerate(lignes, 1))
+    return h, csv
+
+
 def page_france(stations, villes_ok, releve, maintenant):
     """Page nationale « prix du gazole / carburants aujourd'hui »."""
     pv = prix_valides(stations, maintenant)
@@ -338,7 +428,7 @@ def page_france(stations, villes_ok, releve, maintenant):
     <section>
       <h2>Et dans votre ville ?</h2>
       <ul>{villes}</ul>
-      <p><a href="../">Toutes les villes</a> · <a href="../autoroute/">Prix sur autoroute</a></p>
+      <p><a href="../">Toutes les villes</a> · <a href="../autoroute/">Prix sur autoroute</a> · <a href="../departements/">Département le moins cher</a></p>
     </section>
 
 {bloc_appli("prix-france")}
@@ -406,6 +496,16 @@ def main():
     if h:
         pages["prix-carburants/france/index.html"] = h
         print("FRANCE : page nationale générée")
+    h, csv = page_departements(brut, releve, maintenant)
+    if h:
+        pages["prix-carburants/departements/index.html"] = h
+        pages["prix-carburants/departements/departements.csv"] = csv
+        if essai:
+            for l in csv.splitlines()[:4]:
+                print("DEPARTEMENTS " + l)
+            for l in csv.splitlines():
+                if l.split(";")[1] in ("75", "69", "31", "29", "62"):
+                    print("CONTROLE DEPARTEMENT " + l)
     print(f"{len(pages)} pages prêtes.")
     if essai:
         print("Mode essai : rien n'est écrit.")
@@ -417,7 +517,7 @@ def main():
         p = os.path.join(RACINE, chemin)
         os.makedirs(os.path.dirname(p), exist_ok=True)
         open(p, "w", encoding="utf-8").write(contenu)
-    urls = ["prix-carburants/"] + sorted(c[:-len("index.html")] for c in pages if c != "prix-carburants/index.html")
+    urls = ["prix-carburants/"] + sorted(c[:-len("index.html")] for c in pages if c.endswith("index.html") and c != "prix-carburants/index.html")
     maj_sitemap(urls, releve.astimezone(PARIS).strftime("%Y-%m-%d"))
 
 
